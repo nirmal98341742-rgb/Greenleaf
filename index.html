@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f6f0e6">
+    <meta name="description"
+        content="Explore leafy indoor plants, cheerful blooms, and helpful care notes from GreenLeaf Nursery.">
+    <title>GreenLeaf Plant House | Find your kind of green</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="wrap"><span>GROW A LITTLE GREENER, EVERY DAY</span><span>Thoughtful plants for real homes · Browse
+                the collection ↓</span></div>
+    </div>
+    <header class="wrap nav"><a class="brand" href="#home"><span class="brand-icon">✳</span><span>GreenLeaf <small>PLANT
+                    HOUSE</small></span></a><button class="menu-toggle" id="menuToggle" type="button"
+            aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation">☰</button>
+        <nav class="navlinks" id="siteNav"><a href="#home">Home</a><a href="#collections">Collections</a><a
+                href="#shop">All plants</a><a href="#finder">Plant finder</a><a href="#care">Care journal</a><a
+                href="#about">Our story</a></nav>
+        <div class="nav-actions"><button class="login-btn" id="loginBtn">Log in</button><button
+                class="login-btn admin-btn" id="adminBtn" style="display:none">My Orders</button><button
+                class="cart-btn" id="openCart">Bag <span class="cart-count" id="cartCount">0</span></button></div>
+    </header>
+    <main>
+        <section class="wrap hero" id="home">
+            <div class="hero-copy">
+                <div class="eyebrow">A little more life, indoors</div>
+                <h1>Make room<br>for <em>something</em><br>growing.</h1>
+                <p>Bring home a plant that feels right for your space. Explore leafy companions, cheerful blooms, and
+                    simple care notes from GreenLeaf Nursery.</p>
+                <div class="hero-actions"><a href="#shop" class="primary hero-cta">Explore all plants
+                        <span>↗</span></a><a href="#finder" class="hero-text-link">Find my plant <span>→</span></a>
+                </div>
+                <div class="hero-caption"><span class="caption-line"></span> A greener corner starts here</div>
+            </div>
+            <div class="hero-art">
+                <div class="plant-hero">🪴</div>
+                <div class="badge">Bring the outside in <span>✳</span></div>
+            </div>
+        </section>
+        <section class="wrap trust">
+            <div><span>🌿</span>Plants grown with care</div>
+            <div><span>📦</span>Careful, secure packaging</div>
+            <div><span>💬</span>Plant care guidance</div>
+        </section>
+        <section class="wrap extra-section finder-section" id="finder">
+            <div class="finder-intro">
+                <div class="eyebrow section-eyebrow">YOUR SPACE, YOUR PLANT</div>
+                <h2>Find a plant that fits your space</h2>
+                <p>Choose a few preferences and get suggestions from our current collection.</p>
+            </div>
+            <form class="finder-form" id="plantFinder"><label for="finderPlace">Where will it grow?</label><select
+                    id="finderPlace">
+                    <option value="any">I am open to ideas</option>
+                    <option value="indoor">Inside my home</option>
+                    <option value="outdoor">Balcony or garden</option>
+                </select><label for="finderEffort">How much care would you like?</label><select id="finderEffort">
+                    <option value="any">Show me all options</option>
+                    <option value="easy">Something easy to care for</option>
+                    <option value="flower">I would like flowers</option>
+                </select><button class="primary" type="submit">Show my plant ideas →</button></form>
+            <div class="finder-results" id="finderResults" aria-live="polite"></div>
+        </section>
+        <section class="wrap collections-section" id="collections">
+            <div class="collection-heading">
+                <div>
+                    <div class="eyebrow section-eyebrow">SHOP BY FEEL</div>
+                    <h2>Find your kind of green.</h2>
+                </div><a href="#shop">See every plant <span>↗</span></a>
+            </div>
+            <div class="collection-grid"><button class="collection-card collection-indoor" type="button"
+                    data-collection="Indoor plants"><span class="collection-kicker">01 / FOR YOUR HOME</span><span
+                        class="collection-title">Leafy<br>companions</span><span class="collection-link">Explore indoor
+                        plants ↗</span></button><button class="collection-card collection-blooms" type="button"
+                    data-collection="Flowering plants"><span class="collection-kicker">02 / FOR A LITTLE
+                        COLOUR</span><span class="collection-title">Everyday<br>blooms</span><span
+                        class="collection-link">Explore flowering plants ↗</span></button><button
+                    class="collection-card collection-herbs" type="button" data-collection="Herbs"><span
+                        class="collection-kicker">03 / FOR YOUR CORNER</span><span class="collection-title">Fresh<br>and
+                        fragrant</span><span class="collection-link">Explore herbs ↗</span></button></div>
+        </section>
+        <section class="wrap" id="shop">
+            <div class="section-head">
+                <div>
+                    <h2>Find your favourite plants</h2>
+                    <p>Start bringing more green into your life.</p>
+                </div>
+                <div class="search-wrap"><input class="search" id="search" placeholder="Search plants..."
+                        aria-label="Search plants" autocomplete="off">
+                    <div class="suggestions" id="suggestions"></div>
+                </div>
+            </div>
+            <div class="filters" id="filters"></div>
+            <div class="grid" id="products"></div>
+        </section>
+        <section class="wrap extra-section" id="care">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow section-eyebrow">A GOOD START</div>
+                    <h2>Simple plant care</h2>
+                    <p>Small, regular checks help you understand what each plant needs.</p>
+                </div>
+            </div>
+            <div class="care-grid">
+                <article class="info-card"><span class="info-icon">☀️</span>
+                    <h3>Find the right light</h3>
+                    <p>Check the plant details before choosing a spot. Some plants prefer bright indirect light, while
+                        others tolerate lower light.</p>
+                </article>
+                <article class="info-card"><span class="info-icon">💧</span>
+                    <h3>Check before watering</h3>
+                    <p>Feel the soil first and follow the care guidance for that plant. Watering needs change with the
+                        season and your room.</p>
+                </article>
+                <article class="info-card"><span class="info-icon">🪴</span>
+                    <h3>Use a pot that drains</h3>
+                    <p>Good drainage helps excess water escape. Avoid leaving a plant standing in water for long
+                        periods.</p>
+                </article>
+                <article class="info-card"><span class="info-icon">🌿</span>
+                    <h3>Give it time</h3>
+                    <p>Keep an eye on leaves and growth. Move the plant gradually if its location needs adjusting.</p>
+                </article>
+            </div>
+            <p class="care-note">Plant care varies by species and growing conditions. Use the individual plant details
+                as your guide.</p>
+        </section>
+        <section class="wrap extra-section order-guide" id="ordering">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow section-eyebrow">FROM OUR NURSERY TO YOU</div>
+                    <h2>How ordering works</h2>
+                    <p>A clear, simple way to request the plants you love.</p>
+                </div>
+            </div>
+            <div class="steps-grid">
+                <article class="step-card"><span class="step-number">01</span>
+                    <h3>Choose your plants</h3>
+                    <p>Browse the collection, search by name, and open a plant to see its details and care notes.</p>
+                </article>
+                <article class="step-card"><span class="step-number">02</span>
+                    <h3>Add your delivery details</h3>
+                    <p>Review your cart and enter your name, phone number, and delivery address at checkout.</p>
+                </article>
+                <article class="step-card"><span class="step-number">03</span>
+                    <h3>Review your request</h3>
+                    <p>Your order is saved to the nursery dashboard. WhatsApp opens with a draft for you to review and
+                        send.</p>
+                </article>
+            </div>
+        </section>
+        <section class="wrap extra-section faq-section" id="faq">
+            <div class="section-head">
+                <div>
+                    <div class="eyebrow section-eyebrow">GOOD TO KNOW</div>
+                    <h2>Frequently asked questions</h2>
+                    <p>Helpful information before you place an order.</p>
+                </div>
+            </div>
+            <div class="faq-list">
+                <details>
+                    <summary>How can I find a particular plant?</summary>
+                    <p>Use the search box above to search by plant name or browse the category filters. Select a plant
+                        card to see its available information.</p>
+                </details>
+                <details>
+                    <summary>What happens when I place an order?</summary>
+                    <p>Your order details are saved to the nursery dashboard. A WhatsApp draft opens so you can review
+                        the details and choose whether to send it.</p>
+                </details>
+                <details>
+                    <summary>Does WhatsApp send the order automatically?</summary>
+                    <p>No. WhatsApp opens with a prepared message, and you need to press Send there to share it with the
+                        nursery.</p>
+                </details>
+                <details>
+                    <summary>Can you deliver to my area?</summary>
+                    <p>Delivery availability can vary by location. Please contact the nursery to confirm service for
+                        your address.</p>
+                </details>
+                <details>
+                    <summary>Where can I see plant care information?</summary>
+                    <p>Open a plant card for its individual care notes, and visit the Plant Care section for general
+                        beginner guidance.</p>
+                </details>
+            </div>
+        </section>
+        <section class="wrap about" id="about">
+            <div>
+                <div class="eyebrow" style="color:#56845d">OUR NURSERY</div>
+                <h2>A greener home, a happier you</h2>
+                <p>We carefully grow every plant in our nursery. We can help you choose plants that suit your space and
+                    experience level.</p>
+                <ul>
+                    <li>Easy-care plants for beginners</li>
+                    <li>Lovely choices for homes and balconies</li>
+                    <li>Helpful plant care tips</li>
+                </ul>
+            </div>
+            <div class="about-art">🌱🪴🌼</div>
+        </section>
+        <section class="contact" id="contact">
+            <div class="wrap">
+                <div>
+                    <h2>Have a question about plants?</h2>
+                    <p>Contact us—we can help you choose the right plants.</p>
+                </div><a id="contactLink" href="#shop">Message us ↗</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap foot"><span>© <span id="year"></span> GreenLeaf Nursery. All rights reserved.</span><span>Grown
+                with care 🌱</span></div>
+    </footer>
+    <div class="overlay" id="overlay">
+        <aside class="drawer">
+            <div class="drawer-head">
+                <h2>Your Cart</h2><button class="close" id="closeCart" aria-label="Close">×</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="total"><span>Total</span><span id="total">₹0</span></div>
+            <form class="checkout" id="checkout"><label for="customer">Your Name</label><input id="customer" required
+                    placeholder="Full name"><label for="phone">Phone Number</label><input id="phone" required
+                    inputmode="tel" placeholder="Phone number" pattern="[0-9+()\- ]{10,16}"><label for="address">Delivery
+                    Address</label><textarea id="address" required
+                    placeholder="Street address, city, postal code"></textarea>
+                <p class="hint">Your order will be saved to the nursery dashboard. WhatsApp will open so you can review
+                    and send your order.</p><button class="primary" type="submit">Order on WhatsApp ↗</button>
+            </form>
+        </aside>
+    </div>
+    <div class="auth-backdrop open" id="authBackdrop" aria-hidden="false">
+        <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button
+                class="close auth-close" id="authClose" aria-label="Close" style="display:none">×</button>
+            <div class="eyebrow" style="color:#56845d">CUSTOMER ACCOUNT</div>
+            <h2 id="authTitle">Log in to GreenLeaf</h2>
+            <p class="auth-intro">Enter your email address and we will send you an 8-digit sign-in code.</p><label
+                for="authFullName">Full name</label><input id="authFullName" autocomplete="name"
+                placeholder="Your full name" required><label for="authTarget" id="targetLabel">Email
+                address</label><input id="authTarget" type="email" autocomplete="email"
+                placeholder="you@example.com"><button class="primary auth-action" id="sendOtp" type="button">Email me a
+                sign-in code</button><label for="authCode" id="authCodeLabel" style="display:none">8-digit verification
+                code</label><input id="authCode" type="text" inputmode="numeric" pattern="[0-9]{8}" autocomplete="one-time-code"
+                maxlength="8" placeholder="Enter the code" style="display:none"><button class="primary auth-action"
+                id="verifyOtp" type="button" style="display:none">Verify and log in</button>
+            <p class="auth-status" id="authStatus" role="status"></p>
+        </section>
+    </div>
+    <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true">
+        <section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+            <div class="drawer-head">
+                <h2 id="adminTitle">My account &amp; orders</h2><button class="close" id="adminClose"
+                    aria-label="Close">×</button>
+            </div>
+            <div id="dashboardProfile" class="profile-card"></div>
+            <div id="dashboardCustomers"></div>
+            <p class="hint">Your saved orders are shown below.</p>
+            <div id="adminOrders" class="admin-orders"></div>
+        </section>
+    </div>
+    <div class="detail-backdrop" id="detailBackdrop" aria-hidden="true">
+        <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailName"><button
+                class="close detail-close" id="detailClose" aria-label="Close">×</button>
+            <div id="detailContent"></div>
+        </section>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
+
